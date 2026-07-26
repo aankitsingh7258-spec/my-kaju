@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background: #020208;
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.music-player {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.sky-container {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: radial-gradient(circle at center, #0c051c 0%, #020208 100%);
+    z-index: 1; overflow: hidden;
+}
+
+.moon {
+    position: absolute; top: 40px; right: 40px; width: 65px; height: 65px;
+    background: #fffbe0; border-radius: 50%; box-shadow: 0 0 35px #fffda8;
+    z-index: 2; cursor: pointer;
+}
+
+.star {
+    position: absolute; background: #ffffff; border-radius: 50%;
+    animation: twinkle var(--speed) infinite ease-in-out;
+}
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+.particle-falling {
+    position: absolute; user-select: none; pointer-events: none; z-index: 2;
+    animation: fall var(--fall-duration) linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(110vh) translateX(80px) rotate(360deg); opacity: 0; }
+}
+
+#fireworksCanvas {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 5;
+}
+
+.intro-screen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: #010103; z-index: 2000; display: flex; justify-content: center; align-items: center;
+    transition: opacity 1.5s ease;
+}
+.intro-content { text-align: center; width: 90%; }
+.intro-fade-text {
+    font-size: 16px; color: #a0a5bc; letter-spacing: 3px; opacity: 0;
+    animation: cinematicText 3s forwards;
+}
+@keyframes cinematicText {
+    0% { opacity: 0; transform: translateY(10px); }
+    40%, 80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+.welcome-text {
+    font-family: 'Dancing Script', cursive; font-size: 45px; color: #ffffff;
+    opacity: 0; margin-top: 20px; text-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+}
+.welcome-text.show { animation: textEntrance 2s forwards ease-out; }
+@keyframes textEntrance { to { opacity: 1; } }
+
+.enter-btn {
+    margin-top: 40px; background: transparent; color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3); padding: 14px 35px;
+    font-size: 15px; border-radius: 30px; cursor: pointer; opacity: 0; transition: all 0.4s;
+}
+.enter-btn.show { opacity: 1; }
+.enter-btn:hover { background: #ffffff; color: #010103; box-shadow: 0 0 25px rgba(255, 255, 255, 0.6); }
+
+.main-content {
+    position: relative; width: 100vw; min-height: 100vh;
+    z-index: 10; display: flex; justify-content: center; align-items: center; padding: 40px 20px;
+}
+
+.scene-container {
+    width: 100%; max-width: 420px; padding: 35px 25px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; transform: scale(0.95) translateY(20px);
+    transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none; position: absolute; visibility: hidden;
+}
+.scene-container.active-scene { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; visibility: visible; position: relative; }
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.heart-wrapper { margin-bottom: 25px; }
+.cinematic-heart { font-size: 55px; animation: heartCinematicBeat 1.2s infinite alternate ease-in-out; }
+@keyframes heartCinematicBeat { 0% { transform: scale(1); } 100% { transform: scale(1.2); } }
+.cinematic-type-box { width: 100%; min-height: 130px; text-align: center; }
+.type-line { font-size: 17px; line-height: 1.6; color: #ffccd5; margin-bottom: 8px; min-height: 27px; }
+#typeLine3 { font-size: 24px; font-weight: 600; color: #ffffff; font-family: 'Dancing Script', cursive; margin-top: 12px; }
+.cursor-blink { color: #ff4d6d; animation: blinker 0.8s infinite; }
+@keyframes blinker { 50% { opacity: 0; } }
+
+.next-scene-btn {
+    background: transparent; color: #ff4d6d; border: 1px solid rgba(255, 77, 109, 0.4);
+    padding: 12px 30px; font-size: 14px; border-radius: 25px; cursor: pointer;
+    opacity: 0; transform: translateY(10px); transition: all 0.6s ease;
+}
+.next-scene-btn.show-btn { opacity: 1; transform: translateY(0); }
+.next-scene-btn:hover { background: linear-gradient(45deg, #ff4d6d, #c9184a); color: #fff; border-color: transparent; }
+
+/* 💌 ENVELOPE STRUCTURAL STYLE */
+.scene-instruction { font-size: 13px; color: #a0a5bc; text-transform: uppercase; margin-bottom: 25px; letter-spacing: 1px; }
+.envelope-wrapper { position: relative; width: 280px; height: 180px; background: #a91d3a; border-radius: 0 0 12px 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); cursor: pointer; z-index: 20; transition: transform 0.4s; }
+.envelope-flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 100px solid #c72c41; transform-origin: top; transition: transform 0.4s; z-index: 25; }
+.envelope-body { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 140px solid #a91d3a; border-right: 140px solid #a91d3a; border-bottom: 90px solid #be253b; z-index: 24; border-radius: 0 0 12px 12px;}
+
+/* --- FIXED LETTER CARD BLOCK --- */
+.letter-card { 
+    position: absolute; 
+    bottom: 5px; 
+    left: 10px; 
+    width: 260px; 
+    height: 165px; 
+    background: #fff9f2; 
+    color: #2b1b17; 
+    border-radius: 8px; 
+    padding: 10px; 
+    z-index: 22; 
+    transition: transform 0.6s, height 0.5s;
+    overflow: hidden; /* Restricts child elements inside card limits */
+}
+
+/* --- FIXED FORCE-SCROLL MECHANICS --- */
+.letter-scroll-area { 
+    width: 100%; 
+    height: 100%; 
+    display: block !important;
+    overflow-y: scroll !important; /* Force displays scrollbar vertically */
+    overflow-x: hidden !important; 
+    padding-right: 5px; 
+    text-align: left; 
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch !important; /* Forces momentum scroll on smartphones */
+    touch-action: auto !important; /* Tells mobile browsers to allow default native scrolling inside this frame */
+}
+
+.letter-dear { font-family: 'Dancing Script', cursive; font-size: 21px; color: #a91d3a; margin-bottom: 8px; }
+.letter-text { font-size: 13px; line-height: 1.5; margin-bottom: 12px; font-family: serif; font-style: italic; }
+.letter-footer { text-align: center; font-size: 14px; color: #d62828; margin-top: 15px; }
+.letter-sign { text-align: right; font-family: 'Dancing Script', cursive; font-size: 18px; color: #a91d3a; }
+
+/* 🌟 DYNAMIC TRIGGER PHYSICS */
+.envelope-wrapper.activated-open { pointer-events: none; }
+.envelope-wrapper.activated-open .envelope-flap { transform: rotateX(180deg); z-index: 21; }
+.envelope-wrapper.activated-open .letter-card { 
+    transform: translateY(-135px); 
+    height: 290px; /* Card expands slightly larger to handle longer letters */
+    z-index: 26; 
+}
+
+
+.slideshow-wrapper { position: relative; width: 290px; height: 380px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255, 77, 109, 0.3); background: #05020c; }
+.love-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transform: scale(1.05); transition: opacity 1s, transform 1.2s; z-index: 1; }
+.love-slide.active-slide { opacity: 1; transform: scale(1); z-index: 2; }
+.love-slide img { width: 100%; height: 100%; object-fit: cover; }
+.slide-caption { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(transparent, rgba(5, 2, 12, 0.85)); color: #ffccd5; padding: 20px 15px; font-size: 14px; text-align: center; font-family: serif; }
+.slideshow-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+.dot { width: 7px; height: 7px; background: rgba(255, 255, 255, 0.4); border-radius: 50%; }
+.dot.active-dot { background: #ff4d6d; box-shadow: 0 0 8px #ff4d6d; }
+
+.anniversary-date { font-size: 15px; color: #ffb3c1; font-style: italic; margin-bottom: 25px; }
+.timer-display { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+.time-box { background: rgba(255, 77, 109, 0.12); padding: 15px 5px; border-radius: 12px; border: 1px solid rgba(255, 77, 109, 0.25); text-align: center; }
+.time-box .num { font-size: 24px; font-weight: bold; color: #ff4d6d; }
+.time-box .label { font-size: 11px; color: #a0a5bc; text-transform: uppercase; margin-top: 5px; }
+
+.heart-pulse-container { height: 100px; display: flex; align-items: center; justify-content: center; }
+.glowing-heart-pulse { font-size: 65px; animation: heartPulseEffect 1.5s infinite ease-in-out; }
+@keyframes heartPulseEffect { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.touch-title { font-size: 22px; margin-bottom: 10px; text-align: center; }
+.touch-subtitle { font-size: 13px; color: #a0a5bc; margin-bottom: 30px; text-align: center; }
+.magic-btn { background: linear-gradient(45deg, #ff4d6d, #c9184a); color: #fff; border: none; padding: 16px 30px; border-radius: 35px; font-size: 16px; cursor: pointer; width: 100%; font-weight: bold; box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4); }
+
+.final-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle at center, #1a052e 0%, #030108 100%); z-index: 2100; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 1.5s ease; text-align: center; }
+.final-screen.show { opacity: 1; pointer-events: auto; }
+.final-text { font-family: 'Dancing Script', cursive; font-size: 45px; color: #fff; text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff4d6d; animation: finalPulse 2s infinite alternate; }
+@keyframes finalPulse { to { transform: scale(1.06); } }
+.final-subtext { color: #ffccd5; font-style: italic; margin-top: 15px; font-size: 18px; }
+.final-credit { color: rgba(255,255,255,0.4); font-size: 12px; margin-top: 40px; letter-spacing: 2px; text-transform: uppercase; }
+
+.secret-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 3000; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
+.secret-overlay.show-secret { opacity: 1; pointer-events: auto; }
+.secret-card { background: linear-gradient(135deg, #1f0c33 0%, #0d0414 100%); border: 1px solid rgba(255,77,109,0.3); border-radius: 20px; padding: 40px 25px; width: 88%; max-width: 380px; text-align: center; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.7); }
+.close-secret { position: absolute; top: 15px; right: 20px; font-size: 28px; color: #a0a5bc; cursor: pointer; }
+.secret-card h3 { font-family: 'Dancing Script', cursive; font-size: 32px; color: #ff4d6d; margin-bottom: 20px; }
+.secret-quote { font-size: 15px; line-height: 1.7; font-style: italic; color: #ffccd5; margin-bottom: 25px; }
+.secret-signature { font-family: 'Dancing Script', cursive; font-size: 22px; color: #fff; }
+
+@media (max-width: 480px) {
+    .welcome-text, .final-text { font-size: 34px; }
+    .slideshow-wrapper { width: 260px; height: 340px; }
+}   

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen Kajal 🌙✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgMusic" loop src="assets/music/song.mp3.mp3"></audio>
+
+    <div class="music-player" id="musicBtn">
+        <span id="musicIcon">🎵</span> <span id="musicText">Play Music</span>
+    </div>
+
+    <div class="sky-container">
+        <div class="moon" id="secretMoonClick"></div>
+        <div id="starsContainer"></div>
+        <div id="particlesContainer"></div>
+    </div>
+
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div class="intro-screen" id="introScreen">
+        <div class="intro-content">
+            <p class="intro-fade-text">Someone very special is about to enter...</p>
+            <h1 class="welcome-text">Welcome Kajal ❤️</h1>
+            <button class="enter-btn" id="enterBtn">Enter My Heart ✨</button>
+        </div>
+    </div>
+
+    <div class="final-screen" id="finalScreen">
+        <h2 class="final-text">Kajal, You Are My Forever ❤️</h2>
+        <p class="final-subtext">Hamesha aur Sabse Zyada...</p>
+        <p class="final-credit">Made with endless love by your besti</p>
+    </div>
+
+    <div class="secret-overlay" id="secretBonusScreen">
+        <div class="secret-card">
+            <span class="close-secret" id="closeSecretBtn">x</span>
+            <h3>Dear Kajal ❤️</h3>
+            <p class="secret-quote">"Thank you for coming into my life. I don't know what the future holds, but if I get one wish... I would choose you, again... and again... and again... Every single time."</p>
+            <h4 class="secret-signature">— Your besti</h4>
+        </div>
+    </div>
+
+    <main class="main-content" id="mainContent">
+        
+        <div class="scene-container glass-card" id="scene1">
+            <div class="heart-wrapper">
+                <div class="cinematic-heart">❤️</div>
+            </div>
+            <div class="cinematic-type-box">
+                <p id="typeLine1" class="type-line"></p>
+                <p id="typeLine2" class="type-line"></p>
+                <p id="typeLine3" class="type-line"></p>
+            </div>
+            <button class="next-scene-btn" id="toScene2Btn">Continue My Love 🌹</button>
+        </div>
+        <div class="scene-container glass-card" id="scene2">
+            <p class="scene-instruction">Tap the envelope to open... 💌</p>
+            
+            <div class="envelope-wrapper" id="envelopeWrapper">
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body"></div>
+                    <div class="letter-card">
+                        <div class="letter-scroll-area">
+                            <h3 class="letter-dear">My Dearest Kajal,</h3>
+                            <p class="letter-text">Sometimes I wonder how someone so beautiful, kind, and special became such an important part of my life.</p>
+                            <p class="letter-text">Since 25 November 2025, every day has carried a little more happiness because you are in it.</p>
+                            <p class="letter-text">Your smile has a way of making even ordinary moments feel unforgettable.</p>
+                            <p class="letter-text">Thank you for your kindness, your patience, your laughter, and simply for being yourself.</p>
+                            <p class="letter-text">I don't know what tomorrow will bring, but I know one thing with certainty:</p>
+                            <p class="letter-text">As long as I'm here, you'll always have someone who cares deeply about you.</p>
+                            <p class="letter-text">No matter how many years pass...</p>
+                            <p class="letter-text">You will always be my favorite hello and my hardest goodbye.</p>
+                            <h4 class="letter-footer">❤️ I Love You Forever ❤️</h4>
+                            <p class="letter-sign">Yours, besti</p>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+            <button class="next-scene-btn" id="toScene3Btn" style="margin-top: 40px;">See Our Memories 📸</button>
+        </div> 
+       
+        <div class="scene-container glass-card" id="scene3">
+            <p class="scene-instruction">My Beautiful Kajal ✨</p>
+            <div class="slideshow-wrapper">
+                <div class="love-slide active-slide">
+                    <img src="assets/photos/1.jpg" onerror="this.src='assets/kaju1.jpg.jpeg'" alt="Kajal 1">
+                    <div class="slide-caption">Aapki Yeh Pyari Si Smile... 😊</div>
+                </div>
+                <div class="love-slide">
+                    <img src="assets/photos/2.jpg" onerror="this.src='assets/kaju2.jpg.jpeg'" alt="Kajal 2">
+                    <div class="slide-caption">Meri Duniya Ki Sabse Pyaari Ladki ❤️</div>
+                </div>
+                <div class="love-slide">
+                    <img src="assets/photos/3.jpg" onerror="this.src='assets/kaju3.jpg.jpeg'" alt="Kajal 3">
+                    <div class="slide-caption">Har Lamha Jo Aapke Saath Beeta... ✨</div>
+                </div>
+                <div class="love-slide">
+                    <img src="assets/photos/4.jpg" onerror="this.src='assets/kaju4.jpg.jpeg'" alt="Kajal 4">
+                    <div class="slide-caption">Hamesha Aise Hi Rehna 🌸</div>
+                </div>
+                <div class="slideshow-dots">
+                    <span class="dot active-dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            <button class="next-scene-btn show-btn" id="toScene4Btn" style="margin-top: 25px;">Count Our Days ⏳</button>
+        </div>
+
+        <div class="scene-container glass-card" id="scene4">
+            <p class="timer-title">⏳ Together Since...</p>
+            <p class="anniversary-date">25 November 2025 ❤️</p>
+            <div class="timer-display">
+                <div class="time-box">
+                    <div class="num" id="days">00</div>
+                    <div class="label">Days</div>
+                </div>
+                <div class="time-box">
+                    <div class="num" id="hours">00</div>
+                    <div class="label">Hours</div>
+                </div>
+                <div class="time-box">
+                    <div class="num" id="mins">00</div>
+                    <div class="label">Mins</div>
+                </div>
+                <div class="time-box">
+                    <div class="num" id="secs">00</div>
+                    <div class="label">Secs</div>
+                </div>
+            </div>
+            <button class="next-scene-btn show-btn" id="toScene5Btn" style="margin-top: 35px;">Touch My Heart ❤️</button>
+        </div>
+
+        <div class="scene-container glass-card" id="scene5">
+            <div class="heart-pulse-container">
+                <div class="glowing-heart-pulse">❤️</div>
+            </div>
+            <h2 class="touch-title">Are You Ready For Magic?</h2>
+            <p class="touch-subtitle">Click the button below to feel my love...</p>
+            <button class="magic-btn" id="triggerSurpriseBtn">Touch My Heart ❤️</button>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
